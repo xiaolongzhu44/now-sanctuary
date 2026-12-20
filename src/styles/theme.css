@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="washi"] {
+  --bg-canvas: #F6F3EC;
+  --bg-surface: #FCFBF8;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-subtle: #EDE8DD;
+  --text-primary: #1E1D1A;
+  --text-secondary: #5A564D;
+  --text-muted: #8C867A;
+  --accent-primary: #3E6354;
+  --accent-secondary: #B86E43;
+  --accent-soft: rgba(62, 99, 84, 0.10);
+  --border-subtle: rgba(30, 29, 26, 0.08);
+  --border-strong: rgba(30, 29, 26, 0.16);
+  --shadow-soft: 0 4px 20px -4px rgba(30, 29, 26, 0.06), 0 1px 3px rgba(30, 29, 26, 0.04);
+  --shadow-elevated: 0 18px 44px -12px rgba(30, 29, 26, 0.14), 0 4px 12px rgba(30, 29, 26, 0.06);
+  --grain-opacity: 0.032;
+  color-scheme: light;
+}
+
+[data-theme="sumi"] {
+  --bg-canvas: #121413;
+  --bg-surface: #1A1E1C;
+  --bg-surface-elevated: #222725;
+  --bg-subtle: #252A28;
+  --text-primary: #ECE8DF;
+  --text-secondary: #A7A298;
+  --text-muted: #736E66;
+  --accent-primary: #73A58E;
+  --accent-secondary: #D69A61;
+  --accent-soft: rgba(115, 165, 142, 0.14);
+  --border-subtle: rgba(236, 232, 223, 0.08);
+  --border-strong: rgba(236, 232, 223, 0.18);
+  --shadow-soft: 0 6px 24px -6px rgba(0, 0, 0, 0.38), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 22px 52px -12px rgba(0, 0, 0, 0.62), 0 6px 16px rgba(0, 0, 0, 0.42);
+  --grain-opacity: 0.025;
+  color-scheme: dark;
+}
+
+[data-theme="mist"] {
+  --bg-canvas: #EEF2F0;
+  --bg-surface: #F8FAF9;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-subtle: #E2E9E6;
+  --text-primary: #1B2624;
+  --text-secondary: #4D5E5A;
+  --text-muted: #7E8F8B;
+  --accent-primary: #2F6668;
+  --accent-secondary: #8C6A4E;
+  --accent-soft: rgba(47, 102, 104, 0.10);
+  --border-subtle: rgba(27, 38, 36, 0.08);
+  --border-strong: rgba(27, 38, 36, 0.17);
+  --shadow-soft: 0 4px 20px -4px rgba(27, 38, 36, 0.06), 0 1px 3px rgba(27, 38, 36, 0.04);
+  --shadow-elevated: 0 18px 44px -12px rgba(27, 38, 36, 0.14), 0 4px 12px rgba(27, 38, 36, 0.06);
+  --grain-opacity: 0.028;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle washi paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.font-serif-zh {
+  font-family: "Noto Serif SC", "STZhongsong", "Songti SC", "STSong", "FangSong", "SimSun", Georgia, serif;
+}
+
+.font-sans-zh {
+  font-family: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Serene theme transition utilities */
+.zen-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 240ms ease;
+}
+
+.zen-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Subtle breathing & dissolve animations */
+@keyframes zen-breathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes zen-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zen-dissolve {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.94);
+    filter: blur(8px);
+  }
+}
+
+.animate-zen-breathe {
+  animation: zen-breathe 6s ease-in-out infinite;
+}
+
+.animate-zen-fade-up {
+  animation: zen-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-zen-dissolve {
+  animation: zen-dissolve 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom range slider for serene ambient mixer */
+input[type="range"].zen-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  outline: none;
+}
+
+input[type="range"].zen-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].zen-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].zen-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}

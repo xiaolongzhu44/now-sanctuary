@@ -1,0 +1,62 @@
+name: Build & Release Windows Desktop App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows portable .exe
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run build:exe
+
+      - name: Verify release artifact
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "release/NOW-Sanctuary-Portable.exe")) {
+            Write-Error "Expected release/NOW-Sanctuary-Portable.exe was not generated."
+            exit 1
+          }
+          Get-Item "release/NOW-Sanctuary-Portable.exe" | Select-Object Name, Length
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}
+          name: "此刻 · NOW Sanctuary ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}"
+          body: |
+            ## 此刻 · NOW Sanctuary — 当下意识与专注修行空间
+
+            ### 下载与使用
+            - 下载下方 **`NOW-Sanctuary-Portable.exe`**（Windows x64 单文件便携版），**双击即可运行，无需安装，完全离线可用**。
+
+            ### 版本亮点
+            - **今日道场**：有机呼吸光晕画布、心理时间即时自检与当日当下驻留率。
+            - **典籍宝库（17 部经典）**：涵盖《当下的力量》《心流》《正念的奇迹》《沉思录》《道德经》《庄子》《传习录》《深度工作》《深夜加油站遇见苏格拉底》等，含心理时间深度拆解、核心章节精要与个人批注。
+            - **启示语录馆（67 条语录）**：7 种心境处方筛选、禅卡静观模式与高清 Wabi-Sabi PNG 金句海报生成。
+            - **修行方法实验室（18 种方法）**：交互式分步倒计时引导与颂钵提示音。
+            - **专注与呼吸道场**：心流计时器、神游捕捉器、全屏禅定模式与 4 种科学呼吸引导。
+            - **觉察日记与洞察**：念头释放池粒子消散动画、30 天热力图、心理时间分布环图与本地 JSON 备份。
+            - **全局禅意声景**：宣纸 / 松烟 / 水雾三主题、纯 Web Audio 实时合成白噪音与西藏颂钵、定时当下觉察钟、`Ctrl+K` 全局检索与 60 秒神游急救。
+          files: |
+            release/NOW-Sanctuary-Portable.exe
